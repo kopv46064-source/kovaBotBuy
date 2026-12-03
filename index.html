@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Sewa Bot — KovaTheGreat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header reveal">
+      <div class="badge">
+        <span class="dot"></span>
+        <span>Server Aktif 24 Jam</span>
+      </div>
+      <h1>Order Sewa Bot WA</h1>
+      <p>Pilih paket durasi dan jumlah slot yang mau dipesan. Total harga dan format pesan otomatis siap dikirim ke WhatsApp.</p>
+    </header>
+
+    <section class="card reveal" style="--delay: 60ms">
+      <div class="section-head">
+        <span class="step">01</span>
+        <h2>Pilih Paket</h2>
+      </div>
+      <div id="package-list" class="package-grid"></div>
+    </section>
+
+    <section class="card reveal" style="--delay: 120ms">
+      <div class="section-head">
+        <span class="step">02</span>
+        <h2>Detail Pesanan</h2>
+      </div>
+
+      <div class="field-row">
+        <div class="field-label">
+          <label for="qty-value">Jumlah Order</label>
+          <small>Jumlah nomor / slot bot yang disewa</small>
+        </div>
+        <div class="stepper">
+          <button type="button" id="qty-minus" aria-label="Kurangi jumlah">−</button>
+          <span id="qty-value">1</span>
+          <button type="button" id="qty-plus" aria-label="Tambah jumlah">+</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="target-number">Nomor WA yang Mau Dijadikan Bot <span class="opt">(opsional)</span></label>
+        <input type="tel" id="target-number" placeholder="Contoh: 6281234567890" autocomplete="off" />
+      </div>
+
+      <div class="field-group">
+        <label for="order-note">Catatan Tambahan <span class="opt">(opsional)</span></label>
+        <textarea id="order-note" rows="2" placeholder="Tulis catatan kalau ada request khusus..."></textarea>
+      </div>
+    </section>
+
+    <section class="card checkout-card reveal" style="--delay: 180ms">
+      <div class="summary-bar">
+        <div>
+          <span class="summary-label">Ringkasan</span>
+          <p id="summary-item" class="summary-item">Sewa Jadibot 7 Hari × 1</p>
+        </div>
+        <div class="price-box">
+          <span class="summary-label">Total Bayar</span>
+          <p id="summary-total" class="summary-total">Rp10.000</p>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <span class="preview-label">Preview pesan yang akan terkirim:</span>
+        <pre id="message-preview" class="message-preview"></pre>
+      </div>
+
+      <button type="button" id="order-btn" class="btn-order">
+        <span>Kirim Order ke WhatsApp</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </section>
+
+    <footer class="footer reveal" style="--delay: 240ms">
+      <span>© KovaTheGreat</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
