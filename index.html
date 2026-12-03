@@ -14,74 +14,117 @@
     <header class="header reveal">
       <div class="badge">
         <span class="dot"></span>
-        <span>Server Aktif 24 Jam</span>
+        <span>Server Panel Aktif 24 Jam</span>
       </div>
-      <h1>Order Sewa Bot WA</h1>
-      <p>Pilih paket durasi dan jumlah slot yang mau dipesan. Total harga dan format pesan otomatis siap dikirim ke WhatsApp.</p>
+      <h1>Order Sewa Bot WhatsApp</h1>
+      <p>Pilih paket durasi dan masukkan nomor WhatsApp yang akan dijadikan bot. Pesanan tidak bisa dikirim sebelum nomor tujuan diisi.</p>
     </header>
 
-    <section class="card reveal" style="--delay: 60ms">
-      <div class="section-head">
-        <span class="step">01</span>
-        <h2>Pilih Paket</h2>
-      </div>
-      <div id="package-list" class="package-grid"></div>
-    </section>
+    <div class="layout-grid">
+      <!-- Kolom Kiri: Pilihan Paket & Form -->
+      <div class="col-left">
+        <section class="card reveal" style="--delay: 60ms">
+          <div class="section-head">
+            <span class="step">01</span>
+            <div>
+              <h2>Pilih Paket Sewa</h2>
+              <p class="section-sub">Semua paket aktif nonstop tanpa perlu HP menyala</p>
+            </div>
+          </div>
+          <div id="package-list" class="package-grid"></div>
+        </section>
 
-    <section class="card reveal" style="--delay: 120ms">
-      <div class="section-head">
-        <span class="step">02</span>
-        <h2>Detail Pesanan</h2>
+        <section class="card reveal" style="--delay: 120ms">
+          <div class="section-head">
+            <span class="step">02</span>
+            <div>
+              <h2>Data Nomor & Jumlah</h2>
+              <p class="section-sub">Pastikan nomor WhatsApp aktif untuk menerima kode pairing</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <label for="qty-value">Jumlah Order</label>
+              <small>Banyaknya slot / nomor bot yang disewa</small>
+            </div>
+            <div class="stepper">
+              <button type="button" id="qty-minus" aria-label="Kurangi jumlah">−</button>
+              <span id="qty-value">1</span>
+              <button type="button" id="qty-plus" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="target-number">
+              Nomor WA yang Jadi Bot <span class="req">*Wajib</span>
+            </label>
+            <input
+              type="text"
+              id="target-number"
+              inputmode="tel"
+              placeholder="Contoh: 6281234567890 atau 081234567890"
+              autocomplete="off"
+              required
+            />
+            <p id="number-feedback" class="field-hint">
+              Format otomatis dirapikan ke awalan 62. Jika order lebih dari 1, pisahkan dengan koma.
+            </p>
+          </div>
+
+          <div class="field-group">
+            <label for="order-note">Catatan Tambahan <span class="opt">(opsional)</span></label>
+            <textarea id="order-note" rows="3" placeholder="Tulis catatan jika ada permintaan khusus..."></textarea>
+          </div>
+        </section>
       </div>
 
-      <div class="field-row">
-        <div class="field-label">
-          <label for="qty-value">Jumlah Order</label>
-          <small>Jumlah nomor / slot bot yang disewa</small>
-        </div>
-        <div class="stepper">
-          <button type="button" id="qty-minus" aria-label="Kurangi jumlah">−</button>
-          <span id="qty-value">1</span>
-          <button type="button" id="qty-plus" aria-label="Tambah jumlah">+</button>
-        </div>
-      </div>
+      <!-- Kolom Kanan: Ringkasan & Kirim WA -->
+      <aside class="col-right reveal" style="--delay: 180ms">
+        <section class="card checkout-card">
+          <div class="section-head">
+            <span class="step">03</span>
+            <div>
+              <h2>Ringkasan Pesanan</h2>
+              <p class="section-sub">Cek detail sebelum lanjut ke WhatsApp</p>
+            </div>
+          </div>
 
-      <div class="field-group">
-        <label for="target-number">Nomor WA yang Mau Dijadikan Bot <span class="opt">(opsional)</span></label>
-        <input type="tel" id="target-number" placeholder="Contoh: 6281234567890" autocomplete="off" />
-      </div>
+          <div class="summary-box">
+            <div class="summary-line">
+              <span>Paket Dipilih</span>
+              <strong id="summary-pkg">Sewa Jadibot — 7 Hari</strong>
+            </div>
+            <div class="summary-line">
+              <span>Jumlah Slot</span>
+              <strong id="summary-qty">1 slot</strong>
+            </div>
+            <div class="summary-line">
+              <span>Nomor Jadi Bot</span>
+              <strong id="summary-num" class="text-muted">Belum diisi</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row">
+              <span>Total Bayar</span>
+              <span id="summary-total" class="summary-total">Rp10.000</span>
+            </div>
+          </div>
 
-      <div class="field-group">
-        <label for="order-note">Catatan Tambahan <span class="opt">(opsional)</span></label>
-        <textarea id="order-note" rows="2" placeholder="Tulis catatan kalau ada request khusus..."></textarea>
-      </div>
-    </section>
+          <div class="preview-wrap">
+            <span class="preview-label">Preview pesan yang akan dikirim ke WhatsApp:</span>
+            <pre id="message-preview" class="message-preview"></pre>
+          </div>
 
-    <section class="card checkout-card reveal" style="--delay: 180ms">
-      <div class="summary-bar">
-        <div>
-          <span class="summary-label">Ringkasan</span>
-          <p id="summary-item" class="summary-item">Sewa Jadibot 7 Hari × 1</p>
-        </div>
-        <div class="price-box">
-          <span class="summary-label">Total Bayar</span>
-          <p id="summary-total" class="summary-total">Rp10.000</p>
-        </div>
-      </div>
-
-      <div class="preview-wrap">
-        <span class="preview-label">Preview pesan yang akan terkirim:</span>
-        <pre id="message-preview" class="message-preview"></pre>
-      </div>
-
-      <button type="button" id="order-btn" class="btn-order">
-        <span>Kirim Order ke WhatsApp</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </button>
-    </section>
+          <button type="button" id="order-btn" class="btn-order is-locked">
+            <span id="btn-text">Isi Nomor Bot Dulu</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </section>
+      </aside>
+    </div>
 
     <footer class="footer reveal" style="--delay: 240ms">
       <span>© KovaTheGreat</span>
