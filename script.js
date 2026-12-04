@@ -1,27 +1,13 @@
 const OWNER_WA = "6281326005621";
 
-// Daftar paket — ubah harga atau tambah paket di sini
+// Daftar paket — 1 opsi aktif (1 Bulan / Rp13.000)
 const PACKAGES = [
   {
-    id: "7d",
-    name: "Sewa Jadibot — 7 Hari",
-    desc: "Fitur lengkap • Login pairing 8 digit",
-    price: 10000,
-    tag: ""
-  },
-  {
-    id: "15d",
-    name: "Sewa Jadibot — 15 Hari",
-    desc: "Hemat Rp2.000 • Prioritas slot panel",
-    price: 18000,
-    tag: "Populer"
-  },
-  {
     id: "30d",
-    name: "Sewa Jadibot — 30 Hari",
-    desc: "Full 1 bulan • Paling hemat",
-    price: 30000,
-    tag: "Best Value"
+    name: "Sewa Jadibot — 1 Bulan",
+    desc: "Full 30 hari • Fitur lengkap • Login pairing 8 digit",
+    price: 13000,
+    tag: "30 Hari"
   }
 ];
 
